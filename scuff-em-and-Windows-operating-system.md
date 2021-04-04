@@ -2,12 +2,14 @@
 
 I've just got scuff-em running on a Windows 10 laptop.  It's straightforward.  But it took me a while because I didn't know what to do.  So I thought I should share my experience in case it's helpful for other novices.
 
-I _didn't_ build scuff-em from the source code (which might be an option for experts).  Instead I used the [Docker option](https://hub.docker.com/r/jfeist/scuff-em).  Perhaps the Docker option means you don't get the best performance possible from your machine, but the performance I've got is easily enough for me.
+I _didn't_ build scuff-em from the [source code](http://homerreid.github.io/scuff-em-documentation/reference/Installing/) (which might be an option for experts).  Instead I used the [Docker option](https://hub.docker.com/r/jfeist/scuff-em).  This has some disadvantages:
+* It's not the most recent version of scuff-em (the Docker image was made in 2016 but scuff-em continued to be developed after that year).  So the behaviour of the Docker image has minor differences from that described in the documentation and is also missing some features.  Particularly disappointing to me is that the `--IFFile` option is missing from scuff-scatter (which greatly reduces the range of incident fields that can be specified).
+* Although I'm not certain, I would guess that the Docker image will not run as fast as scuff-em built from source on your computer.
 
-So here is my guide to getting scuff-em running using Docker and Windows.
+But I am able to solve at least some problems with it, so here is my guide to getting scuff-em running using Docker and Windows.
 
 
-## 1. Your computer needs to be able to run Docker
+## Step 1: Your computer needs to be able to run Docker
 
 To find out if your computer can run Docker I guess you can either check the [system requirements](https://docs.docker.com/docker-for-windows/install/) or just try [downloading and installing Docker Desktop for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows/) and seeing what happens (for Version 3.1 of the Docker Desktop Installer the download is about 500MB and you only need to do it once).
 
@@ -52,3 +54,8 @@ I find my version matches `SiCData.png` except for the points that are for absor
 * I have found that small changes to the meshing of the sphere significantly changes the position of the points.
 
 Round-off errors will depend on the architecture of the computer and hence the position of the points might differ from computer to computer even if the computers are faithfully running exactly the same code.  Do others (especially those running scuff-em built from source code rather than running under Docker) observe a similar mismatch?  It would be reassuring if they did...
+
+
+## Preparing files
+
+One thing to note.  Open one of the tutorial files e.g. `scuff-em-master\examples\SolidSphere\SiCSphere.scuffgeo` with [Notepad](https://en.wikipedia.org/wiki/Microsoft_Notepad).  Along the bottom of the Notepad window there is the Status Bar (if it's not present, make it visible from the View drop-down menu).  It will read (among other things) `Unix (LF)`.  Although .msh files appear to be an exception, some of the other files for input to scuff-em need to be in this format.  If you make a .txt file (using Notepad or otherwise) on a Windows computer, the file will not be in this format (it will be `Windows (CRLF)`).  So, when you want to make your own files to input to scuff-em, do it by making a copy of e.g. `SiCSphere.scuffgeo`, edit the contents of the copy to suit your purposes, and then save it under the filename of your choosing.  That way your file will have the appropriate (`Unix (LF)`) format.
