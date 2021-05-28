@@ -2,11 +2,7 @@
 
 I've just got scuff-em running on a Windows 10 laptop.  It's straightforward.  But it took me a while because I didn't know what to do.  So I thought I should share my experience in case it's helpful for other novices.
 
-I _didn't_ build scuff-em from the [source code](http://homerreid.github.io/scuff-em-documentation/reference/Installing/) (which might be an option for experts).  Instead I used the [Docker option](https://hub.docker.com/r/jfeist/scuff-em).  This has some disadvantages:
-* It's not the most recent version of scuff-em (the Docker image was made in 2016 but scuff-em continued to be developed after that year).  So the behaviour of the Docker image has minor differences from that described in the documentation and is also missing some features.  Particularly disappointing to me is that the `--IFFile` option is missing from scuff-scatter (which greatly reduces the range of incident fields that can be specified).
-* Although I'm not certain, I would guess that the Docker image will not run as fast as scuff-em built from source on your computer.
-
-But I am able to solve at least some problems with it, so here is my guide to getting scuff-em running using Docker and Windows.
+I _didn't_ build scuff-em from the [source code](http://homerreid.github.io/scuff-em-documentation/reference/Installing/) (which might be an option for experts).  Instead I used the [Docker option](https://hub.docker.com/r/jfeist/scuff-em).  This might have the disadvantage that it might not run as fast as scuff-em built from source code on your computer (although I don't know this for sure).  It is fast enough for my needs, so here is my guide to getting scuff-em running using Docker and Windows.
 
 
 ## Step 1: Your computer needs to be able to run Docker
@@ -59,3 +55,7 @@ Round-off errors will depend on the architecture of the computer and hence the p
 ## Preparing files
 
 One thing to note.  Open one of the tutorial files e.g. `scuff-em-master\examples\SolidSphere\SiCSphere.scuffgeo` with [Notepad](https://en.wikipedia.org/wiki/Microsoft_Notepad).  Along the bottom of the Notepad window there is the Status Bar (if it's not present, make it visible from the View drop-down menu).  It will read (among other things) `Unix (LF)`.  Although .msh files appear to be an exception, some of the other files for input to scuff-em need to be in this format.  If you make a .txt file (using Notepad or otherwise) on a Windows computer, the file will not be in this format (it will be `Windows (CRLF)`).  So, when you want to make your own files to input to scuff-em, do it by making a copy of e.g. `SiCSphere.scuffgeo`, edit the contents of the copy to suit your purposes, and then save it under the filename of your choosing.  That way your file will have the appropriate (`Unix (LF)`) format.
+
+## Versions and bugs
+
+Following these instructions (particularly [Step 2](https://github.com/HomerReid/scuff-em/wiki/scuff-em-and-Windows-operating-system/#step-2-pull-the-docker-image)), you will be running (at the time of writing) an [April 2020 version](https://github.com/texnokrates/scuff-em) of scuff-em.  This [might have some bugs](https://github.com/HomerReid/scuff-em/issues) in it.  You can, if you wish, [revert to an older version](https://github.com/HomerReid/scuff-em/wiki/Building-your-own-Docker-image-of-scuff-em) (although this might just mean you have different bugs...).
